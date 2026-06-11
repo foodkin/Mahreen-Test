@@ -65,7 +65,7 @@ export default function HeroSection() {
             letterSpacing: "-0.02em",
           }}
         >
-          Code untuk
+          Berkarya untuk
           <br />
           <span style={{ color: "#ff4d4d" }}>Indonesia</span>
         </motion.h1>
