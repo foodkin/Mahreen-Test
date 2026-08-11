@@ -1,7 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, X, Terminal } from "lucide-react";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import BrandLogo from "@/components/ui/BrandLogo";
+import { COLORS } from "@/lib/theme";
+import { useWindowEvent } from "@/lib/useWindowEvent";
 
 const NAV_LINKS = [
   { href: "#program", label: "Program" },
@@ -13,11 +16,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useWindowEvent("scroll", () => setScrolled(window.scrollY > 40));
 
   return (
     <nav
@@ -28,25 +27,11 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <div className="flex items-center gap-2">
-          <div
-            className="w-8 h-8 rounded-md flex items-center justify-center"
-            style={{ backgroundColor: "#cc0001" }}
-          >
-            <Terminal size={16} color="white" strokeWidth={2.5} />
-          </div>
-          <span
-            className="font-black tracking-tight"
-            style={{
-              color: scrolled ? "#0c1b44" : "#fff",
-              fontFamily: "'Fraunces', serif",
-              fontSize: "1.2rem",
-            }}
-          >
-            Mahreen Indonesia
-          </span>
-        </div>
+        <BrandLogo
+          className="font-black tracking-tight"
+          color={scrolled ? COLORS.secondary : "#fff"}
+          fontSize="1.2rem"
+        />
 
         {/* Desktop nav */}
         <div
@@ -66,7 +51,7 @@ export default function Navbar() {
           <a
             href="#daftar"
             className="px-5 py-2 rounded-full text-white font-bold hover:opacity-90 transition-opacity"
-            style={{ backgroundColor: "#cc0001" }}
+            style={{ backgroundColor: COLORS.primary }}
           >
             {"</>"}  Join Now
           </a>
@@ -99,7 +84,7 @@ export default function Navbar() {
             href="#daftar"
             onClick={() => setMenuOpen(false)}
             className="text-center text-white py-2 rounded-full font-semibold"
-            style={{ backgroundColor: "#cc0001" }}
+            style={{ backgroundColor: COLORS.primary }}
           >
             Gabung Sekarang
           </a>

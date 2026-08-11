@@ -3,6 +3,9 @@
 import { motion } from "motion/react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { HERO_IMAGE } from "@/lib/data";
+import PillLink from "@/components/ui/PillLink";
+import { fadeIn } from "@/lib/motion";
+import { ALPHA, COLORS, frostedPanel, heading } from "@/lib/theme";
 
 const CODE_SNIPPET = `const Indonesia = {
   developer: "kamu",
@@ -30,20 +33,16 @@ export default function HeroSection() {
       {/* Red accent bar */}
       <div
         className="absolute top-0 left-0 right-0 h-1"
-        style={{ backgroundColor: "#cc0001" }}
+        style={{ backgroundColor: COLORS.primary }}
       />
 
       {/* Content */}
       <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div {...fadeIn({ y: 20 }, { duration: 0.6 })}>
           <span
             className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8"
             style={{
-              backgroundColor: "rgba(204,0,1,0.85)",
+              backgroundColor: ALPHA.primary85,
               letterSpacing: "0.12em",
             }}
           >
@@ -53,27 +52,21 @@ export default function HeroSection() {
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
+          {...fadeIn({ y: 30 }, { duration: 0.7, delay: 0.1 })}
           className="mb-6 text-white"
-          style={{
-            fontFamily: "'Fraunces', serif",
+          style={heading({
             fontSize: "clamp(2.4rem, 7vw, 5.5rem)",
-            fontWeight: 900,
             lineHeight: 1.05,
             letterSpacing: "-0.02em",
-          }}
+          })}
         >
           Berkarya untuk
           <br />
-          <span style={{ color: "#ff4d4d" }}>Indonesia</span>
+          <span style={{ color: COLORS.primaryLight }}>Indonesia</span>
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
+          {...fadeIn({ y: 20 }, { duration: 0.7, delay: 0.25 })}
           className="text-white/80 max-w-xl mx-auto mb-8"
           style={{ fontSize: "1.15rem", lineHeight: 1.7 }}
         >
@@ -82,14 +75,10 @@ export default function HeroSection() {
 
         {/* Code snippet decoration */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
+          {...fadeIn({ y: 10 }, { duration: 0.7, delay: 0.35 })}
           className="inline-block text-left mb-10 rounded-xl px-5 py-4 font-mono text-sm"
           style={{
-            backgroundColor: "rgba(12,27,68,0.75)",
-            backdropFilter: "blur(8px)",
-            border: "1px solid rgba(255,255,255,0.1)",
+            ...frostedPanel(ALPHA.secondary75, ALPHA.white10),
             color: "#a5f3fc",
           }}
         >
@@ -107,25 +96,20 @@ export default function HeroSection() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.45 }}
+          {...fadeIn({ y: 20 }, { duration: 0.7, delay: 0.45 })}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
-          <a
+          <PillLink
+            variant="primary"
             href="#daftar"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-white font-bold transition-transform hover:scale-105"
-            style={{ backgroundColor: "#cc0001", fontSize: "1rem" }}
-          >
-            Gabung Sekarang <ArrowRight size={18} />
-          </a>
-          <a
-            href="#program"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold bg-white/10 text-white border border-white/30 backdrop-blur-sm hover:bg-white/20 transition-colors"
+            className="px-8 py-4 transition-transform hover:scale-105"
             style={{ fontSize: "1rem" }}
           >
+            Gabung Sekarang <ArrowRight size={18} />
+          </PillLink>
+          <PillLink variant="glass" href="#program" className="px-8 py-4" style={{ fontSize: "1rem" }}>
             Lihat Program
-          </a>
+          </PillLink>
         </motion.div>
       </div>
 

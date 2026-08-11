@@ -2,16 +2,14 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Code2, Paintbrush, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PROGRAMS } from "@/lib/data";
 import type { Program } from "@/lib/data";
 import ProgramModal from "@/components/global/ProgramModal";
-
-const ICONS: Record<string, React.ReactNode> = {
-  Code2: <Code2 size={28} />,
-  Paintbrush: <Paintbrush size={28} />,
-  Users: <Users size={28} />,
-};
+import Eyebrow from "@/components/ui/Eyebrow";
+import { renderIcon } from "@/lib/icons";
+import { revealOnScroll } from "@/lib/motion";
+import { COLORS, heading } from "@/lib/theme";
 
 export default function ProgramsSection() {
   const [selected, setSelected] = useState<Program | null>(null);
@@ -24,25 +22,14 @@ export default function ProgramsSection() {
           {/* Heading */}
           <motion.div
             className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            {...revealOnScroll({ y: 20 }, { margin: "-60px" })}
           >
-            <span
-              className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4"
-              style={{ backgroundColor: "#ffe5e5", color: "#cc0001" }}
-            >
+            <Eyebrow backgroundColor={COLORS.primaryTint} color={COLORS.primary}>
               Program Kami
-            </span>
+            </Eyebrow>
             <h2
               className="text-foreground"
-              style={{
-                fontFamily: "'Fraunces', serif",
-                fontSize: "clamp(1.8rem, 4vw, 3rem)",
-                fontWeight: 900,
-                lineHeight: 1.1,
-              }}
+              style={heading({ fontSize: "clamp(1.8rem, 4vw, 3rem)", lineHeight: 1.1 })}
             >
               Tiga Jalur Developer,
               <br />
@@ -62,10 +49,7 @@ export default function ProgramsSection() {
             {PROGRAMS.map((p, i) => (
               <motion.div
                 key={p.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.12 }}
+                {...revealOnScroll({ y: 30 }, { delay: i * 0.12 })}
                 className="group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-xl transition-shadow duration-300"
               >
                 {/* Image */}
@@ -78,7 +62,7 @@ export default function ProgramsSection() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                   <span
                     className="absolute top-3 left-3 text-xs font-bold px-3 py-1 rounded-full text-white font-mono"
-                    style={{ backgroundColor: "#cc0001" }}
+                    style={{ backgroundColor: COLORS.primary }}
                   >
                     {p.tag}
                   </span>
@@ -88,17 +72,13 @@ export default function ProgramsSection() {
                 <div className="p-6">
                   <div
                     className="mb-3 w-12 h-12 rounded-xl flex items-center justify-center text-white"
-                    style={{ backgroundColor: "#cc0001" }}
+                    style={{ backgroundColor: COLORS.primary }}
                   >
-                    {ICONS[p.iconName]}
+                    {renderIcon(p.iconName, 28)}
                   </div>
                   <h3
                     className="text-foreground mb-2"
-                    style={{
-                      fontFamily: "'Fraunces', serif",
-                      fontWeight: 700,
-                      fontSize: "1.25rem",
-                    }}
+                    style={heading({ fontSize: "1.25rem", fontWeight: 700 })}
                   >
                     {p.title}
                   </h3>
@@ -110,7 +90,7 @@ export default function ProgramsSection() {
                   <button
                     onClick={() => setSelected(p)}
                     className="mt-5 flex items-center gap-1 text-sm font-semibold group-hover:gap-2 transition-all cursor-pointer bg-transparent border-0 p-0"
-                    style={{ color: "#cc0001" }}
+                    style={{ color: COLORS.primary }}
                   >
                     Pelajari Lebih <ArrowRight size={15} />
                   </button>

@@ -2,25 +2,12 @@
 
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import {
-  X,
-  Clock,
-  BarChart2,
-  Users,
-  CheckCircle2,
-  BookOpen,
-  ArrowRight,
-  Code2,
-  Paintbrush,
-  Users as UsersIcon,
-} from "lucide-react";
+import { X, Clock, BarChart2, Users, CheckCircle2, BookOpen, ArrowRight } from "lucide-react";
 import type { Program } from "@/lib/data";
-
-const ICONS: Record<string, React.ReactNode> = {
-  Code2: <Code2 size={22} />,
-  Paintbrush: <Paintbrush size={22} />,
-  Users: <UsersIcon size={22} />,
-};
+import PillLink from "@/components/ui/PillLink";
+import { renderIcon } from "@/lib/icons";
+import { COLORS, heading } from "@/lib/theme";
+import { useWindowEvent } from "@/lib/useWindowEvent";
 
 interface ProgramModalProps {
   program: Program | null;
@@ -28,14 +15,9 @@ interface ProgramModalProps {
 }
 
 export default function ProgramModal({ program, onClose }: ProgramModalProps) {
-  // Close on Escape key
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  useWindowEvent("keydown", (e) => {
+    if (e.key === "Escape") onClose();
+  });
 
   // Lock body scroll when open
   useEffect(() => {
@@ -90,7 +72,7 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
                 {/* Tag */}
                 <span
                   className="absolute top-4 left-4 text-xs font-bold px-3 py-1 rounded-full text-white font-mono"
-                  style={{ backgroundColor: "#cc0001" }}
+                  style={{ backgroundColor: COLORS.primary }}
                 >
                   {program.tag}
                 </span>
@@ -109,18 +91,13 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
                 <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-white flex-shrink-0"
-                    style={{ backgroundColor: "#cc0001" }}
+                    style={{ backgroundColor: COLORS.primary }}
                   >
-                    {ICONS[program.iconName]}
+                    {renderIcon(program.iconName, 22)}
                   </div>
                   <h2
                     className="text-white"
-                    style={{
-                      fontFamily: "'Fraunces', serif",
-                      fontWeight: 900,
-                      fontSize: "1.5rem",
-                      lineHeight: 1.15,
-                    }}
+                    style={heading({ fontSize: "1.5rem", lineHeight: 1.15 })}
                   >
                     {program.title}
                   </h2>
@@ -145,11 +122,11 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
                     <div
                       key={m.label}
                       className="rounded-xl p-3 flex flex-col gap-1"
-                      style={{ backgroundColor: "#f5f3ef" }}
+                      style={{ backgroundColor: COLORS.neutralTint }}
                     >
                       <div
                         className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
-                        style={{ color: "#cc0001" }}
+                        style={{ color: COLORS.primary }}
                       >
                         {m.icon} {m.label}
                       </div>
@@ -163,10 +140,10 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
                 {/* Topics */}
                 <div>
                   <div className="flex items-center gap-2 mb-3">
-                    <BookOpen size={16} style={{ color: "#cc0001" }} />
+                    <BookOpen size={16} style={{ color: COLORS.primary }} />
                     <h3
                       className="font-bold text-foreground text-sm uppercase tracking-wider"
-                      style={{ color: "#0c1b44" }}
+                      style={{ color: COLORS.secondary }}
                     >
                       Yang Akan Kamu Pelajari
                     </h3>
@@ -176,7 +153,7 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
                       <li key={t} className="flex items-start gap-2 text-sm text-muted-foreground">
                         <span
                           className="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-white"
-                          style={{ backgroundColor: "#cc0001", minWidth: "1rem" }}
+                          style={{ backgroundColor: COLORS.primary, minWidth: "1rem" }}
                         >
                           <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
                             <path d="M1.5 4L3.5 6L6.5 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -191,10 +168,10 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
                 {/* Outcomes */}
                 <div>
                   <div className="flex items-center gap-2 mb-3">
-                    <CheckCircle2 size={16} style={{ color: "#cc0001" }} />
+                    <CheckCircle2 size={16} style={{ color: COLORS.primary }} />
                     <h3
                       className="font-bold text-sm uppercase tracking-wider"
-                      style={{ color: "#0c1b44" }}
+                      style={{ color: COLORS.secondary }}
                     >
                       Yang Akan Kamu Dapatkan
                     </h3>
@@ -204,9 +181,12 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
                       <li
                         key={o}
                         className="flex items-start gap-3 text-sm font-medium text-foreground rounded-xl px-3 py-2"
-                        style={{ backgroundColor: "#fff8f8", border: "1px solid #ffe5e5" }}
+                        style={{
+                          backgroundColor: COLORS.primaryTintSoft,
+                          border: `1px solid ${COLORS.primaryTint}`,
+                        }}
                       >
-                        <span style={{ color: "#cc0001", marginTop: "1px" }}>✦</span>
+                        <span style={{ color: COLORS.primary, marginTop: "1px" }}>✦</span>
                         {o}
                       </li>
                     ))}
@@ -214,14 +194,15 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
                 </div>
 
                 {/* CTA */}
-                <a
+                <PillLink
+                  variant="primary"
                   href="#daftar"
                   onClick={onClose}
-                  className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full text-white font-bold transition-transform hover:scale-[1.02] active:scale-[0.98]"
-                  style={{ backgroundColor: "#cc0001", fontSize: "0.95rem" }}
+                  className="w-full py-3.5 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                  style={{ fontSize: "0.95rem" }}
                 >
                   Daftar Program Ini <ArrowRight size={16} />
-                </a>
+                </PillLink>
               </div>
             </motion.div>
           </motion.div>
