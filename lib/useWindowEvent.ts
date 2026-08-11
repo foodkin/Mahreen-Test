@@ -1,0 +1,22 @@
+import { useEffect, useRef } from "react";
+
+/**
+ * Subscribes to a window event for the lifetime of the component. The latest
+ * handler is always invoked without re-subscribing on every render.
+ */
+export function useWindowEvent<K extends keyof WindowEventMap>(
+  type: K,
+  handler: (event: WindowEventMap[K]) => void,
+) {
+  const handlerRef = useRef(handler);
+
+  useEffect(() => {
+    handlerRef.current = handler;
+  }, [handler]);
+
+  useEffect(() => {
+    const listener = (event: WindowEventMap[K]) => handlerRef.current(event);
+    window.addEventListener(type, listener);
+    return () => window.removeEventListener(type, listener);
+  }, [type]);
+}
