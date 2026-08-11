@@ -4,10 +4,11 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Code2, Paintbrush, Users } from "lucide-react";
 import { PROGRAMS } from "@/lib/data";
-import type { Program } from "@/lib/data";
+import type { Program, ProgramIconName } from "@/lib/data";
 import ProgramModal from "@/components/global/ProgramModal";
+import RemoteImage from "@/components/global/RemoteImage";
 
-const ICONS: Record<string, React.ReactNode> = {
+const ICONS: Record<ProgramIconName, React.ReactNode> = {
   Code2: <Code2 size={28} />,
   Paintbrush: <Paintbrush size={28} />,
   Users: <Users size={28} />,
@@ -70,7 +71,7 @@ export default function ProgramsSection() {
               >
                 {/* Image */}
                 <div className="relative h-52 overflow-hidden bg-muted">
-                  <img
+                  <RemoteImage
                     src={p.img}
                     alt={p.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

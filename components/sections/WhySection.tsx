@@ -3,8 +3,10 @@
 import { motion } from "motion/react";
 import { Rocket, Star, Globe, Zap, Heart } from "lucide-react";
 import { WHY_ITEMS, CARD_IMG_1 } from "@/lib/data";
+import type { WhyIconName } from "@/lib/data";
+import RemoteImage from "@/components/global/RemoteImage";
 
-const ICONS: Record<string, React.ReactNode> = {
+const ICONS: Record<WhyIconName, React.ReactNode> = {
   Rocket: <Rocket size={20} />,
   Star: <Star size={20} />,
   Globe: <Globe size={20} />,
@@ -100,7 +102,7 @@ export default function WhySection() {
               className="relative rounded-3xl overflow-hidden"
               style={{ aspectRatio: "4/5" }}
             >
-              <img
+              <RemoteImage
                 src={CARD_IMG_1}
                 alt="Developer Indonesia berkarya"
                 className="w-full h-full object-cover"
@@ -147,7 +149,7 @@ export default function WhySection() {
               className="relative rounded-2xl overflow-hidden"
               style={{ aspectRatio: "16/9" }}
             >
-              <img
+              <RemoteImage
                 src={CARD_IMG_1}
                 alt="Developer Indonesia berkarya"
                 className="w-full h-full object-cover"

@@ -14,8 +14,18 @@ export const STATS = [
   { value: "Rp 1.5M", label: "Dana Hibah Tersalur" },
 ];
 
+export type ProgramIconName = "Code2" | "Paintbrush" | "Users";
+
+export type WhyIconName = "Rocket" | "Star" | "Globe" | "Zap" | "Heart";
+
+export type WhyItem = {
+  iconName: WhyIconName;
+  title: string;
+  desc: string;
+};
+
 export type Program = {
-  iconName: string;
+  iconName: ProgramIconName;
   title: string;
   desc: string;
   img: string;
@@ -117,7 +127,7 @@ export const PROGRAMS: Program[] = [
   },
 ];
 
-export const WHY_ITEMS = [
+export const WHY_ITEMS: WhyItem[] = [
   {
     iconName: "Rocket",
     title: "Kode yang Berdampak",

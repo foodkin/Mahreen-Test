@@ -14,9 +14,10 @@ import {
   Paintbrush,
   Users as UsersIcon,
 } from "lucide-react";
-import type { Program } from "@/lib/data";
+import type { Program, ProgramIconName } from "@/lib/data";
+import RemoteImage from "@/components/global/RemoteImage";
 
-const ICONS: Record<string, React.ReactNode> = {
+const ICONS: Record<ProgramIconName, React.ReactNode> = {
   Code2: <Code2 size={22} />,
   Paintbrush: <Paintbrush size={22} />,
   Users: <UsersIcon size={22} />,
@@ -80,7 +81,7 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
             >
               {/* Hero image */}
               <div className="relative h-52 overflow-hidden rounded-t-2xl">
-                <img
+                <RemoteImage
                   src={program.img}
                   alt={program.title}
                   className="w-full h-full object-cover"
